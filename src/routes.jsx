@@ -7,6 +7,8 @@ import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import Menu from "./pages/Menu";
 import NotFound from "./pages/NotFound";
+import Impressum from "./pages/Impressum";
+import Datenschutz from "./pages/Datenschutz";
 
 export const routes = [
   {
@@ -18,6 +20,8 @@ export const routes = [
           { index: true, element: <Home /> },
           { path: "menu", element: <Menu /> },
           { path: "contact", element: <Contact /> },
+          { path: "impressum", element: <Impressum /> },
+          { path: "datenschutz", element: <Datenschutz /> },
           { path: "*", element: <NotFound /> },
         ],
       },

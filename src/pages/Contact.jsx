@@ -6,6 +6,7 @@ import SplitHeading from "../components/contact/SplitHeading";
 import PageHero from "../components/layout/PageHero";
 import WoodBackdrop from "../components/layout/WoodBackdrop";
 import PageMeta from "../components/ui/PageMeta";
+import OpeningHours from "../components/contact/OpeningHours";
 import { PUB } from "../lib/pub";
 import { MAX_GUESTS } from "../lib/reservation";
 
@@ -15,7 +16,8 @@ const STEPS = [
   ["Burger genießen", "Wir freuen uns auf dich."],
 ];
 
-const PANEL = "border border-white/10 bg-coal/85 p-5 shadow-[0_30px_80px_rgb(0_0_0/0.5)] backdrop-blur-sm sm:p-8";
+const PANEL =
+  "border border-white/10 bg-coal/85 p-5 shadow-[0_30px_80px_rgb(0_0_0/0.5)] backdrop-blur-sm sm:p-8";
 
 function Contact() {
   return (
@@ -30,6 +32,7 @@ function Contact() {
 
       <div className="mx-auto flex max-w-6xl flex-col gap-24 px-5 pb-24 sm:px-8">
         <ContactInfo />
+        <OpeningHours />
 
         <section
           id="reservieren"
@@ -37,12 +40,19 @@ function Contact() {
           className="grid scroll-mt-24 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
         >
           <div className="flex flex-col gap-6">
-            <SplitHeading id="reservieren-titel" white="Tisch" accent="reservieren." />
+            <SplitHeading
+              id="reservieren-titel"
+              white="Tisch"
+              accent="reservieren."
+            />
             <p className="font-montserrat text-[15px] leading-relaxed text-white/75">
               Schick uns deine Reservierungsanfrage – wir bestätigen sie dir per
-              E-Mail oder Telefon. Für Gruppen über {MAX_GUESTS} Personen ruf uns
-              bitte an:{" "}
-              <a href={PUB.phoneHref} className="whitespace-nowrap text-brand underline underline-offset-4">
+              E-Mail oder Telefon. Für Gruppen über {MAX_GUESTS} Personen ruf
+              uns bitte an:{" "}
+              <a
+                href={PUB.phoneHref}
+                className="whitespace-nowrap text-brand underline underline-offset-4"
+              >
                 {PUB.phone}
               </a>
               .
@@ -58,7 +68,9 @@ function Contact() {
                     <span className="font-oswald text-base font-semibold uppercase tracking-[0.1em] text-white">
                       {title}
                     </span>
-                    <span className="font-montserrat text-sm text-white/60">{text}</span>
+                    <span className="font-montserrat text-sm text-white/60">
+                      {text}
+                    </span>
                   </span>
                 </li>
               ))}
@@ -71,16 +83,26 @@ function Contact() {
         </section>
 
         <div className="grid gap-16 lg:grid-cols-2 lg:gap-14">
-          <section aria-labelledby="anfahrt-titel" className="flex flex-col gap-6">
-            <SplitHeading id="anfahrt-titel" white="So findest" accent="du uns." />
+          <section
+            aria-labelledby="anfahrt-titel"
+            className="flex flex-col gap-6"
+          >
+            <SplitHeading
+              id="anfahrt-titel"
+              white="So findest"
+              accent="du uns."
+            />
             <ContactMap />
           </section>
 
-          <section aria-labelledby="schreib-titel" className="flex flex-col gap-6">
+          <section
+            aria-labelledby="schreib-titel"
+            className="flex flex-col gap-6"
+          >
             <SplitHeading id="schreib-titel" white="Schreib" accent="uns." />
             <p className="font-montserrat text-[15px] leading-relaxed text-white/75">
-              Du hast Fragen oder möchtest uns etwas mitteilen? Schreib uns einfach
-              eine Nachricht.
+              Du hast Fragen oder möchtest uns etwas mitteilen? Schreib uns
+              einfach eine Nachricht.
             </p>
             <div className={PANEL}>
               <ContactForm />
