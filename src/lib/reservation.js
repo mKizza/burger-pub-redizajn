@@ -1,6 +1,13 @@
 export const MAX_GUESTS = 20;
 export const TIME_ZONE = "Europe/Berlin";
 
+export const CLOSED_FROM = "2026-12-25";
+export const CLOSED_UNTIL = "2027-01-01";
+
+export function isClosedDate(date) {
+  return date >= CLOSED_FROM && date <= CLOSED_UNTIL;
+}
+
 export const LIMITS = { name: 100, email: 200, phone: 40, message: 2000 };
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -71,6 +78,9 @@ export function validateReservation(values, now = new Date()) {
     errors.date = "Bitte wähle ein gültiges Datum.";
   } else if (values.date < today.date) {
     errors.date = "Das Datum liegt in der Vergangenheit.";
+  } else if (isClosedDate(values.date)) {
+    errors.date =
+      "Unser Restaurant bleibt vom 25.12.2026 bis einschließlich 01.01.2027 geschlossen.";
   }
 
   if (!values.time) {
