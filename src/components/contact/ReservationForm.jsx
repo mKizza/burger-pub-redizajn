@@ -438,10 +438,10 @@ import Icon from "../ui/Icon";
 
 registerLocale("de", de);
 
-const CLOSED_FROM = "2026-12-25";
-const CLOSED_UNTIL = "2027-01-01";
+const CLOSED_FROM = "2026-12-24";
+const CLOSED_UNTIL = "2027-01-02";
 const CLOSED_MESSAGE =
-  "Vom 25.12.2026 bis einschließlich 01.01.2027 bleibt unser Restaurant geschlossen.";
+  "Vom 24.12.2026 bis einschließlich 02.01.2027 bleibt unser Restaurant geschlossen.";
 
 function isClosedDate(date) {
   return date >= CLOSED_FROM && date <= CLOSED_UNTIL;
